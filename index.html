@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DCC ICPC Dhaka Regional Results</title>
+<meta name="claude:search" content="A results table of Dhaka City College (DCC) teams at the ICPC Asia Dhaka Regional from 2010 to 2026. Shows rank, total teams, top rank percentage, solved problems and penalty. Sortable and searchable. Looks like a dark or light dashboard with a sortable table.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#14181f;--muted:#5f6b7a;--line:#e1e5ea;--acc:#2f6fed;--good:#1a9b57;--bar:#dbe6fd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--card:#161b22;--text:#e6e9ee;--muted:#8b96a5;--line:#262d38;--acc:#6b9bff;--good:#3ecf84;--bar:#1f2d4d}}
+:root[data-theme="dark"]{--bg:#0e1116;--card:#161b22;--text:#e6e9ee;--muted:#8b96a5;--line:#262d38;--acc:#6b9bff;--good:#3ecf84;--bar:#1f2d4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card b{display:block;font-size:1.4rem}
+.card span{color:var(--muted);font-size:.82rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input,select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit}
+input{flex:1;min-width:180px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;user-select:none}
+th.on{color:var(--acc)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+th.n{text-align:right}
+.pct{position:relative;min-width:110px}
+.pct i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);z-index:0}
+.pct em{position:relative;z-index:1;font-style:normal;font-weight:600}
+.s{color:var(--good);font-weight:600}
+.best td:first-child{box-shadow:inset 3px 0 var(--acc)}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>DCC at the ICPC Dhaka Regional</h1>
+<p class="sub">Dhaka City College teams, 2010–2026. Lower top rank % is better.</p>
+<div class="cards" id="cards"></div>
+<div class="tools">
+<input id="q" placeholder="Search team name…" aria-label="Search team">
+<select id="yr" aria-label="Year"><option value="">All years</option></select>
+</div>
+<div class="wrap"><table>
+<thead><tr id="head"></tr></thead>
+<tbody id="body"></tbody>
+</table></div>
+<p class="note">Top rank % = rank ÷ total teams × 100. Ranks are as listed on the scoreboards; zero-solve teams use their listed rank. No DCC entries appear for 2015, and 2022 is not included.</p>
+</main>
+<script>
+const D=[
+["DCC_0x1CE",77,276,2026,3,302],
+["DCC_Strivers",171,309,2025,2,327],["DCC_Axions",268,309,2025,1,121],
+["DCC_LY2C",87,304,2024,3,324],["DCC_Beyond_Infinity",164,304,2024,2,196],["DCC_Triple_ZeRo",262,304,2024,0,0],
+["DCC_LY2C",99,219,2023,3,292],["DCC_Trojans",159,219,2023,2,219],
+["DCC_Halcyon",79,161,2021,2,97],["DCC_Beyond_Infinity",152,161,2021,1,514],
+["DCC_Halcyon",69,108,2020,2,158],
+["One_Last_Time",137,187,2019,1,27],["Abn0rmal_Pr0grammers",142,187,2019,1,32],
+["DCC Flying Kites",178,296,2018,2,147],["Wild_Card",223,296,2018,2,269],["Trouble_shooter",268,296,2018,1,6],
+["DCC Flying Kites",137,148,2017,1,46],
+["DCC_FLYING_KITES",99,123,2016,2,288],
+["DCC_BUGS",69,134,2014,1,265],["DCC_Eliminators",106,134,2014,0,0],
+["DCC_Lost",49,91,2013,2,237],["DCC_Achilles",57,91,2013,2,344],
+["DCC Lost",47,150,2012,3,517],["DCC Achiles",64,150,2012,2,186],["DCC Asterisk",142,150,2012,0,0],
+["DCC Achilles",47,115,2011,2,118],["DCC Sparta",54,115,2011,2,161],
+["DCC Agantuk",51,142,2010,0,0],["DCC Creative",52,142,2010,0,0],["DCC Aphrodite",103,142,2010,0,0],["DCC Athena",111,142,2010,0,0],["DCC Apollo",116,142,2010,0,0]
+].map(r=>({team:r[0],rank:r[1],total:r[2],year:r[3],solved:r[4],pen:r[5],pct:r[1]/r[2]*100}));
+
+const cols=[["#","n",null],["Team","","team"],["Rank / Total","n","rank"],["Year","n","year"],["Top rank %","","pct"],["Solved","n","solved"],["Penalty","n","pen"]];
+let key="pct",dir=1;
+const $=id=>document.getElementById(id);
+
+[...new Set(D.map(d=>d.year))].sort((a,b)=>b-a).forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;$("yr").appendChild(o)});
+
+function head(){
+ $("head").innerHTML=cols.map(c=>`<th class="${c[1]} ${c[2]===key?"on":""}" data-k="${c[2]||""}">${c[0]}${c[2]===key?(dir>0?" ▲":" ▼"):""}</th>`).join("");
+ $("head").querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(!k)return;if(k===key)dir=-dir;else{key=k;dir=(k==="solved")?-1:1}render()});
+}
+function render(){
+ head();
+ const q=$("q").value.trim().toLowerCase(),y=$("yr").value;
+ const rows=D.filter(d=>(!q||d.team.toLowerCase().includes(q))&&(!y||d.year==y))
+  .sort((a,b)=>{let r=typeof a[key]==="string"?a[key].localeCompare(b[key]):a[key]-b[key];if(r===0)r=a.pct-b.pct;return r*dir});
+ $("body").innerHTML=rows.map((d,i)=>`<tr class="${i===0&&key==="pct"&&dir===1?"best":""}"><td class="n">${i+1}</td><td>${d.team}</td><td class="n">${d.rank} / ${d.total}</td><td class="n">${d.year}</td><td class="pct"><i style="width:${d.pct}%"></i><em>${d.pct.toFixed(2)}%</em></td><td class="n s">${d.solved}</td><td class="n">${d.pen}</td></tr>`).join("")||`<tr><td colspan="7">No matching teams.</td></tr>`;
+}
+const best=[...D].sort((a,b)=>a.pct-b.pct)[0];
+$("cards").innerHTML=[
+ [D.length,"team entries"],
+ [best.pct.toFixed(2)+"%","best top rank % ("+best.team+", "+best.year+")"],
+ [D.filter(d=>d.pct<50).length,"entries in the top half"],
+ [D.reduce((s,d)=>s+d.solved,0),"total problems solved"]
+].map(c=>`<div class="card"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+$("q").oninput=render;$("yr").onchange=render;
+render();
+</script>
+</body>
+</html>
